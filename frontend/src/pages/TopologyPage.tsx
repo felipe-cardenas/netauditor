@@ -30,7 +30,8 @@ import { LinksTable } from '../components/topology/LinksTable'
 import { useRovingToolbar } from '../components/topology/useRovingToolbar'
 import { ViewSelector } from '../components/topology/ViewSelector'
 import { loadMode, loadView, PORT_LABEL_MIN_ZOOM, saveMode, saveView, type TopologyMode, type ViewMode } from '../components/topology/viewStyles'
-import { langQuery } from '../i18n/labels'
+import { demoAsset, IS_DEMO } from '../demo/demo'
+import { getLang, langQuery } from '../i18n/labels'
 import { useT } from '../i18n/LanguageProvider'
 import { ConfirmDialog } from '../ui/ConfirmDialog'
 
@@ -386,7 +387,11 @@ function Canvas({ data, auditId }: { data: Topology; auditId: number }) {
                   </button>
                 ))}
                 <a
-                  href={langQuery(`/api/audits/${auditId}/topology/export.vdx`)}
+                  href={
+                    IS_DEMO
+                      ? demoAsset(`demo-data/topologia-${auditId}-${getLang()}.vdx`)
+                      : langQuery(`/api/audits/${auditId}/topology/export.vdx`)
+                  }
                   download
                   className="focus-ring px-3 py-1 hover:bg-white/10"
                 >

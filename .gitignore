@@ -19,6 +19,7 @@ __pycache__/
 # Frontend / web
 node_modules/
 frontend/dist/
+frontend/dist-demo/
 backend/src/netauditor/static/
 test-results/
 playwright-report/
@@ -34,3 +35,6 @@ docs/superpowers/
 # Pruebas e2e
 frontend/test-results/
 frontend/playwright-report/
+
+# Notas de trabajo internas
+docs/superpowers/

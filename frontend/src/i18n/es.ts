@@ -5,6 +5,14 @@ export type NavItem = { label: string; to: string; icon: NavIconName }
 /** Todos los textos de la interfaz (español). */
 export const es = {
   app: { name: 'NetAuditor', loading: 'Cargando…', skipToContent: 'Saltar al contenido' },
+  demo: {
+    badge: 'Demo',
+    banner: 'Solo lectura, con una red ficticia. Tus configuraciones nunca salen de tu equipo: NetAuditor corre en local.',
+    download: 'Descargar NetAuditor',
+    uploadTitle: 'Subir configuraciones no está disponible en la demo',
+    uploadBody:
+      'La demo muestra dos auditorías de ejemplo ya procesadas. Para auditar tu red, descarga NetAuditor (Windows .exe o Docker): corre en tu computador y los archivos no se envían a ningún servidor.',
+  },
   ui: {
     cancel: 'Cancelar',
     restore: 'Restaurar',

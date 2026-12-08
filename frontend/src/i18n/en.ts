@@ -19,6 +19,14 @@ export type Dict = DeepWiden<typeof es>
 /** All UI text (English). */
 export const en: Dict = {
   app: { name: 'NetAuditor', loading: 'Loading…', skipToContent: 'Skip to content' },
+  demo: {
+    badge: 'Demo',
+    banner: 'Read-only, with a fictitious network. Your configs never leave your machine: NetAuditor runs locally.',
+    download: 'Download NetAuditor',
+    uploadTitle: 'Uploading configs is not available in the demo',
+    uploadBody:
+      'The demo shows two sample audits already processed. To audit your network, download NetAuditor (Windows .exe or Docker): it runs on your computer and files are never sent to any server.',
+  },
   ui: {
     cancel: 'Cancel',
     restore: 'Restore',

@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { fetchXlsx } from '../../api/hooks'
+import { IS_DEMO } from '../../demo/demo'
 import { valueLabel, type LabelDomain, type Lang } from '../../i18n/labels'
 import { useColumns, useLang, useT } from '../../i18n/LanguageProvider'
 import { SeverityBadge } from '../../ui/SeverityBadge'
@@ -176,13 +177,16 @@ export function DataTable<T>({ rows, columns, storageKey, exportName, rowTooltip
         >
           ⚙
         </button>
-        <button
-          type="button"
-          onClick={exportExcel}
-          className="btn-secondary focus-ring px-3 py-1 text-sm"
-        >
-          {t.exportExcel}
-        </button>
+        {/* El xlsx de tablas lo genera el servidor; la demo estática no lo tiene. */}
+        {!IS_DEMO && (
+          <button
+            type="button"
+            onClick={exportExcel}
+            className="btn-secondary focus-ring px-3 py-1 text-sm"
+          >
+            {t.exportExcel}
+          </button>
+        )}
         {exportError && <span role="alert" className="text-sm text-crit-alta">{t.exportError}</span>}
         {menuOpen && (
           <div

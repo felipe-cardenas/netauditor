@@ -15,6 +15,7 @@
     "gen:api": "openapi-typescript http://127.0.0.1:8765/openapi.json -o src/api/schema.d.ts",
     "preview": "vite preview",
     "build:embed": "npm run build && node scripts/embed.mjs",
+    "build:demo": "tsc --noEmit && vite build --mode demo --base=/netauditor/ --outDir dist-demo",
     "e2e": "playwright test"
   },
   "dependencies": {

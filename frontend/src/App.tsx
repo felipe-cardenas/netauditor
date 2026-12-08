@@ -3,6 +3,8 @@ import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { useT } from './i18n/LanguageProvider'
 import { AuditLayout } from './components/layout/AuditLayout'
 import { Sidebar } from './components/layout/Sidebar'
+import { DemoBanner, DemoUploadNotice } from './demo/DemoBanner'
+import { IS_DEMO } from './demo/demo'
 import { AuditsPage } from './pages/AuditsPage'
 import { ComparePage } from './pages/ComparePage'
 import { CoveragePage } from './pages/CoveragePage'
@@ -45,11 +47,12 @@ export default function App() {
       </a>
       <Sidebar />
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 p-6 focus:outline-none">
+        <DemoBanner />
         <PageTransition>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/audits" element={<AuditsPage />} />
-            <Route path="/audits/new" element={<NewAuditPage />} />
+            <Route path="/audits/new" element={IS_DEMO ? <DemoUploadNotice /> : <NewAuditPage />} />
             <Route path="/audits/:id" element={<AuditLayout />}>
               <Route index element={<Navigate to="summary" replace />} />
               <Route path="coverage" element={<CoveragePage />} />
