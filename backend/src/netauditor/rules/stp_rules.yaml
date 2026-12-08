@@ -1,0 +1,196 @@
+- categoria: STP
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: switchport trunk native vlan 1\b
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: VLAN nativa del trunk configurada como VLAN 1
+  enabled: true
+  id: STP-001
+  impacto: VLAN nativa 1 combinada con DTP puede permitir ataques de VLAN hopping.
+  motivo_validacion: ''
+  recomendacion: Cambiar VLAN nativa a una VLAN no utilizada y dedicada (VLAN de infraestructura).
+  requiere_validacion_manual: false
+  subcategoria: VLAN nativa
+- categoria: STP
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: switchport trunk allowed vlan all
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: Trunk permitiendo todas las VLANs
+  enabled: true
+  id: STP-002
+  impacto: Permitir todas las VLANs en un trunk expande innecesariamente el dominio
+    de broadcast y riesgos de seguridad.
+  motivo_validacion: ''
+  recomendacion: Limitar las VLANs permitidas en trunks solo a las necesarias.
+  requiere_validacion_manual: false
+  subcategoria: Configuracion
+- categoria: STP
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: switchport mode dynamic (?:desirable|auto)
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: DTP habilitado en puerto trunk
+  enabled: true
+  id: STP-003
+  impacto: DTP permite negociacion automatica de trunking. Riesgo de VLAN hopping
+    si el extremo se compromete.
+  motivo_validacion: ''
+  recomendacion: Configurar switchport mode trunk con switchport nonegotiate en enlaces
+    trunk dedicados.
+  requiere_validacion_manual: false
+  subcategoria: Configuracion
+- categoria: STP
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: spanning-tree portfast
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: PortFast no configurado en puertos de acceso
+  enabled: true
+  id: STP-004
+  impacto: Puertos de acceso sin PortFast pueden causar delays de hasta 30-50 segundos
+    en la convergencia de STP cuando un host se conecta.
+  motivo_validacion: ''
+  recomendacion: Configurar spanning-tree portfast en todos los puertos de acceso.
+    Opcionalmente usar BPDU Guard.
+  requiere_validacion_manual: true
+  subcategoria: Seguridad
+- categoria: STP
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: spanning-tree bpduguard enable
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Alta
+  descripcion: BPDU Guard no configurado en puertos de acceso
+  enabled: true
+  id: STP-005
+  impacto: Sin BPDU Guard, un switch no autorizado conectado a un puerto de acceso
+    puede alterar la topologia STP.
+  motivo_validacion: ''
+  recomendacion: Configurar spanning-tree portfast bpduguard default globalmente o
+    en cada puerto de acceso.
+  requiere_validacion_manual: true
+  subcategoria: Seguridad
+- categoria: STP
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: spanning-tree mode (?:rapid-pvst|mst)
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: STP en modo legacy PVST+ (no Rapid-PVST ni MST)
+  enabled: true
+  id: STP-006
+  impacto: El modo STP legacy tiene convergencia lenta de 30-50 segundos. Durante
+    una reconvergencia la red queda inaccesible. Rapid-PVST y MST convergen en menos
+    de 1 segundo con el mecanismo de proposal/agreement.
+  motivo_validacion: ''
+  recomendacion: Migrar a Rapid-PVST+ con 'spanning-tree mode rapid-pvst'. Para entornos
+    grandes con muchas VLANs, evaluar MST ('spanning-tree mode mst') para reducir
+    instancias STP.
+  requiere_validacion_manual: false
+  subcategoria: Configuracion
+- categoria: STP
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: spanning-tree loopguard default
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: Loop Guard STP no habilitado globalmente
+  enabled: true
+  id: STP-007
+  impacto: Sin Loop Guard, un fallo unidireccional de enlace puede generar un puerto
+    en estado Forwarding que no recibe BPDUs, creando un bucle de red permanente.
+  motivo_validacion: Loop Guard puede ser incompatible con PortFast en el mismo puerto.
+    No habilitar en puertos con PortFast. Verificar modelo y version de IOS.
+  recomendacion: Habilitar globalmente con 'spanning-tree loopguard default'. Aplica
+    automaticamente a puertos que no sean PortFast. Complementar con UDLD.
+  requiere_validacion_manual: true
+  subcategoria: Seguridad
+- categoria: STP
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: vtp mode (?:transparent|off)
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Alta
+  descripcion: VTP en modo server o client (no transparent ni off)
+  enabled: true
+  id: STP-008
+  impacto: VTP en modo server o client permite que un switch con un numero de revision
+    mas alto propague su base de datos VLAN a toda la red, eliminando VLANs configuradas.
+    Un switch no autorizado conectado al trunk puede borrar todas las VLANs de produccion.
+  motivo_validacion: Verificar que el equipo sea un switch administrado con VLANs configuradas.
+    En entornos que requieren propagacion automatica de VLANs, VTP con autenticacion
+    puede ser aceptable. Evaluar el riesgo segun el diseno de red.
+  recomendacion: Configurar 'vtp mode transparent' para aislar el dominio VTP o 'vtp
+    mode off' en IOS 12.2(52)SE o superior. Si se mantiene VTP server/client, configurar
+    password de dominio VTP obligatoriamente.
+  requiere_validacion_manual: true
+  subcategoria: Seguridad

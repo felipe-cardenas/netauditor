@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>NetAuditor</title>
+  <defs>
+    <linearGradient id="na-fav-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#na-fav-grad)"/>
+  <path d="M9 21 L16 9 L23 21 M9 21 H23" stroke="#020617" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <circle cx="9" cy="21" r="2.6" fill="#020617"/>
+  <circle cx="16" cy="9" r="2.6" fill="#020617"/>
+  <circle cx="23" cy="21" r="2.6" fill="#020617"/>
+</svg>

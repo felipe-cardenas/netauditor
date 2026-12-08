@@ -1,0 +1,199 @@
+- categoria: Interfaces
+  condicion:
+    comando: show interfaces
+    field: crc_errors
+    field_a: ''
+    field_b: ''
+    operator: gt
+    patron: ''
+    section: interfaces
+    threshold: 10
+    tipo: threshold
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: Interfaz con errores CRC detectados
+  enabled: true
+  id: INT-001
+  impacto: Errores CRC indican problemas fisicos en el cableado o en el transceiver.
+    Pueden causar perdida de paquetes y degradacion.
+  motivo_validacion: ''
+  recomendacion: Revisar cableado, transceiver y puerto. Verificar integridad fisica
+    del enlace.
+  requiere_validacion_manual: false
+  subcategoria: Errores
+- categoria: Interfaces
+  condicion:
+    comando: show interfaces
+    field: input_errors
+    field_a: ''
+    field_b: ''
+    operator: gt
+    patron: ''
+    section: interfaces
+    threshold: 20
+    tipo: threshold
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: Interfaz con input errors detectados
+  enabled: true
+  id: INT-002
+  impacto: Input errors indican problemas en la recepcion de tramas. Pueden deberse
+    a ruido, colisiones o problemas de cableado.
+  motivo_validacion: ''
+  recomendacion: Verificar cableado, negociacion de velocidad/duplex y estado del
+    transceiver.
+  requiere_validacion_manual: false
+  subcategoria: Errores
+- categoria: Interfaces
+  condicion:
+    comando: show interfaces
+    field: drops
+    field_a: ''
+    field_b: ''
+    operator: gt
+    patron: ''
+    section: interfaces
+    threshold: 50
+    tipo: threshold
+    value: ''
+  confianza: Media
+  criticidad: Baja
+  descripcion: Interfaz con output drops detectados
+  enabled: true
+  id: INT-003
+  impacto: Output drops indican congestion en la interfaz. Puede afectar rendimiento
+    de aplicaciones.
+  motivo_validacion: ''
+  recomendacion: Evaluar si se requiere aumento de ancho de banda o ingenieria de
+    trafico.
+  requiere_validacion_manual: true
+  subcategoria: Errores
+- categoria: Interfaces
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: interface\s+(?!Loopback|Management|Mgmt|Null)([^\n]+)\n(?:(?! *description)[^\n]*\n)*(?=!|interface\s|\Z)
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Media
+  criticidad: Baja
+  descripcion: Interfaz fisica sin descripcion configurada en running-config
+  enabled: true
+  id: INT-004
+  impacto: Interfaces sin descripcion dificultan la operacion, el troubleshooting y
+    la documentacion de la red. Aumenta el tiempo de resolucion de incidentes.
+  motivo_validacion: Verificar que la interfaz detectada este activa y requiera documentacion.
+    Interfaces shutdown o no usadas pueden omitirse.
+  recomendacion: Agregar descripcion a todas las interfaces activas indicando destino,
+    funcion o circuito (ej. description WAN-PROVEEDOR-ENLACE-001).
+  requiere_validacion_manual: true
+  subcategoria: Documentacion
+- categoria: Interfaces
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: switchport access vlan (?:1\b|default)
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: Puerto access en VLAN por defecto (VLAN 1)
+  enabled: true
+  id: INT-005
+  impacto: Uso de VLAN 1 para puertos de acceso puede mezclar trafico de administracion
+    con datos. Riesgo de seguridad.
+  motivo_validacion: ''
+  recomendacion: Asignar VLANs de datos dedicadas. Reservar VLAN 1 solo para administracion
+    si es necesario.
+  requiere_validacion_manual: false
+  subcategoria: VLAN
+- categoria: Interfaces
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: speed 10\b|duplex half
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Media
+  criticidad: Baja
+  descripcion: Interfaz forzada a 10 Mbps o en modo half-duplex detectada
+  enabled: true
+  id: INT-006
+  impacto: Half-duplex en enlaces Ethernet provoca colisiones y degrada el rendimiento.
+    Velocidad 10 Mbps forzada en puertos modernos suele indicar configuracion incorrecta
+    o fallo de negociacion.
+  motivo_validacion: Verificar si la configuracion es intencional para equipos legacy.
+    En puertos GigabitEthernet, speed 10 o duplex half es siempre anormal.
+  recomendacion: Configurar speed auto y duplex auto en ambos extremos del enlace.
+    Si uno de los extremos requiere configuracion fija, igualar ambos lados.
+  requiere_validacion_manual: true
+  subcategoria: Velocidad
+- categoria: Interfaces
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: switchport port-security
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Baja
+  criticidad: Media
+  descripcion: Port-security no configurado en puertos de acceso (switches L2)
+  enabled: true
+  id: INT-007
+  impacto: Sin port-security, un atacante puede conectar un hub no autorizado, ejecutar
+    ataques de inundacion de tabla MAC (MAC flooding) y degradar la seguridad de capa 2.
+  motivo_validacion: Verificar que el equipo sea un switch con puertos de acceso. En
+    routers o switches sin puertos de acceso de usuario este hallazgo no aplica. Port-security
+    puede ser incompatible con 802.1X, VDI o telefonia IP (multiples MACs).
+  recomendacion: Configurar 'switchport port-security maximum 1' y 'switchport port-security
+    violation restrict' en puertos de acceso donde sea aplicable.
+  requiere_validacion_manual: true
+  subcategoria: Seguridad L2
+- categoria: Interfaces
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: storm-control
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Baja
+  criticidad: Media
+  descripcion: Storm-control no configurado en la red de acceso (switches L2)
+  enabled: true
+  id: INT-008
+  impacto: Sin storm-control, una tormenta de broadcast, multicast o unicast desconocido
+    puede saturar la red y causar perdida de conectividad generalizada.
+  motivo_validacion: Verificar que el equipo sea un switch con puertos de acceso de
+    usuario. En routers o switches de core/distribucion sin puertos de acceso directo
+    este hallazgo puede no aplicar.
+  recomendacion: Configurar 'storm-control broadcast level 20' y 'storm-control multicast
+    level 30' en puertos de acceso. Ajustar umbrales segun el trafico esperado.
+  requiere_validacion_manual: true
+  subcategoria: Estabilidad L2

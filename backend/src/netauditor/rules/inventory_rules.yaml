@@ -1,0 +1,25 @@
+- categoria: Inventario
+  condicion:
+    comando: show version
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: Version\s+(?:12\.|15\.0|15\.1\()
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: Equipo con version de software antigua o potencialmente EOL
+  enabled: true
+  id: INV-001
+  impacto: Versiones de software antiguas pueden no recibir parches de seguridad ni
+    soporte del fabricante.
+  motivo_validacion: La clasificacion EOL depende del modelo exacto y fecha de anuncio
+    oficial de Cisco.
+  recomendacion: Verificar estado EOL/EOS del equipo y version. Planificar migracion
+    a version recomendada o equipo nuevo.
+  requiere_validacion_manual: true
+  subcategoria: Obsolescencia

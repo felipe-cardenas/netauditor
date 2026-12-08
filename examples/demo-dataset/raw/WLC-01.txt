@@ -1,0 +1,41 @@
+WLC-01#show sysinfo
+Manufacturer's Name.............................. Cisco Systems Inc.
+Product Name..................................... Cisco Controller
+System Name...................................... WLC-01
+Model: AIR-CT3504
+Product Version: 8.10.190
+Serial Number: DEMOWL01
+System Up Time: 52 days 3 hrs 20 mins 11 secs
+Number of Active Clients......................... 14
+Burned-in MAC Address............................ 00:00:5E:00:53:31
+
+WLC-01#show run-config
+Press Enter to continue...
+sysname WLC-01
+ntp server 192.0.2.10
+snmp community disabled
+ssh version 2
+aaa authentication mgmt local
+
+WLC-01#show ap summary
+Number of APs.................................... 1
+
+AP Name   Slots  AP Model          Ethernet MAC       Location  IP Address   Clients
+------------------------------------------------------------------------------------
+AP-PISO2  2      AIR-AP2802I-E-K9  0a11.2233.4455     PISO2     10.0.99.51   9   Registered
+
+WLC-01#show wlan summary
+Number of WLANs.................................. 1
+
+WLAN ID  WLAN Profile Name / SSID     Status    Interface Name
+-------------------------------------------------------------------
+1        Demo-Corp / Demo-Corp        Enabled   management
+
+WLC-01#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform          Port ID
+CORE-SW01        Gig 1             149        R S I       Cat9K                Ten 1/0/5
+
+WLC-01#

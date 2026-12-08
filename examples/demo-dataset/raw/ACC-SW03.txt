@@ -1,0 +1,103 @@
+ACC-SW03#show version
+Cisco IOS Software, C2960X Software (C2960X-UNIVERSALK9-M), Version 15.2(7)E4, RELEASE SOFTWARE (fc2)
+ACC-SW03 uptime is 63 weeks, 1 day, 6 hours, 44 minutes
+System image file is "flash:/c2960x-universalk9-mz.152-7.E4.bin"
+cisco WS-C2960X-48 (APM86XXX) processor (revision K0) with 524288K bytes of memory.
+Processor board ID DEMOAS03
+Model number                    : WS-C2960X-48
+System serial number            : DEMOAS03
+
+ACC-SW03#show running-config
+Building configuration...
+Current configuration : 4380 bytes
+!
+version 15.2
+hostname ACC-SW03
+!
+vlan 10
+ name USUARIOS
+vlan 99
+ name GESTION
+!
+spanning-tree mode rapid-pvst
+!
+interface GigabitEthernet1/0/1
+ description PC-USUARIO
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ storm-control broadcast level 20
+!
+interface GigabitEthernet1/0/12
+ description AP-PISO2
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/49
+ description CORE-SW02
+ switchport mode trunk
+ duplex half
+!
+interface Vlan99
+ ip address 10.0.99.23 255.255.255.0
+!
+ip default-gateway 10.0.99.1
+ntp server 192.0.2.10
+logging host 10.0.99.50
+logging trap informational
+aaa new-model
+snmp-server group NETMON v3 priv
+snmp-server location Sala-Demo
+ip ssh version 2
+banner motd ^C Equipo de demostracion. Acceso autorizado. ^C
+line con 0
+ logging synchronous
+line vty 0 15
+ transport input ssh
+ login local
+end
+
+ACC-SW03#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Vlan99                     10.0.99.23      YES manual up                    up
+GigabitEthernet1/0/1       unassigned      YES manual up                    up
+GigabitEthernet1/0/12      unassigned      YES manual up                    up
+GigabitEthernet1/0/49      unassigned      YES manual up                    up
+
+ACC-SW03#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/1   PC-USUARIO         connected    10         a-full  a-100 10/100/1000BaseTX
+Gi1/0/12  AP-PISO2           connected    trunk      a-full  a-1000 10/100/1000BaseTX
+Gi1/0/49  CORE-SW02          connected    trunk      half    100   1000BaseSX SFP
+
+ACC-SW03#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform          Port ID
+CORE-SW02        Gig 1/0/49        170        R S I       Cat9K                Ten 1/0/12
+AP-PISO2         Gig 1/0/12        125        T           cisco AIR-AP2802I    Gig 0
+
+ACC-SW03#show inventory
+NAME: "Chassis", DESCR: "Cisco Catalyst 2960X 48-port switch"
+PID: WS-C2960X-48 , VID: V01 , SN: DEMOAS03
+
+ACC-SW03#show logging
+Syslog logging: enabled (0 messages dropped)
+    Console logging: level debugging
+    Buffer logging: level informational
+
+Log Buffer (65536 bytes):
+*Dec  5 06:50:11: %CDP-4-DUPLEX_MISMATCH: duplex mismatch discovered on GigabitEthernet1/0/49 (half duplex), with CORE-SW02 TenGigabitEthernet1/0/12 (full duplex).
+
+ACC-SW03#show interfaces GigabitEthernet1/0/49
+GigabitEthernet1/0/49 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is 0000.5e00.5301
+  Description: CORE-SW02
+  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 10 usec,
+  Half-duplex, link type is auto, media type is 1000BaseSX SFP
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 2 packets/sec
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 output errors, 0 collisions, 0 interface resets
+
+ACC-SW03#

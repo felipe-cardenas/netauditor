@@ -1,0 +1,481 @@
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: transport input (?:.*\btelnet\b|all)
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Telnet habilitado en lineas VTY
+  enabled: true
+  id: SEC-001
+  impacto: Riesgo de administracion insegura y exposicion de credenciales en texto
+    plano.
+  motivo_validacion: ''
+  recomendacion: Permitir unicamente SSH en lineas VTY y validar AAA centralizado.
+  requiere_validacion_manual: false
+  subcategoria: Acceso administrativo
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: ip ssh version 1\b
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: SSH no configurado o version 1 habilitada
+  enabled: true
+  id: SEC-002
+  impacto: Version 1 de SSH tiene vulnerabilidades conocidas. Criptografia debil.
+  motivo_validacion: ''
+  recomendacion: Configurar ip ssh version 2 como minimo. Usar SSHv2 con cifrado fuerte.
+  requiere_validacion_manual: false
+  subcategoria: Acceso administrativo
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: snmp-server community
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: SNMP v2c configurado (comunidades en texto claro)
+  enabled: true
+  id: SEC-003
+  impacto: SNMP v2c envÃ­a comunidades en texto claro. Riesgo de fuga de informacion
+    de red.
+  motivo_validacion: ''
+  recomendacion: Migrar a SNMPv3 con autenticacion y cifrado. Restringir acceso SNMP
+    por ACL.
+  requiere_validacion_manual: false
+  subcategoria: SNMP
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: ^ip http server
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: HTTP server habilitado en el equipo
+  enabled: true
+  id: SEC-004
+  impacto: Servicio HTTP sin cifrar expuesto. Riesgo de acceso no autorizado a interfaz
+    web.
+  motivo_validacion: ''
+  recomendacion: Deshabilitar HTTP server o migrar a HTTPS exclusivamente. Usar ACL
+    de administracion.
+  requiere_validacion_manual: false
+  subcategoria: Servicios web
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: access-class
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: Lineas VTY sin ACL de acceso
+  enabled: true
+  id: SEC-005
+  impacto: Las lineas VTY sin ACL permiten acceso administrativo desde cualquier origen.
+  motivo_validacion: ''
+  recomendacion: Configurar access-class en lineas VTY para restringir acceso solo
+    a IPs de administracion.
+  requiere_validacion_manual: true
+  subcategoria: Acceso administrativo
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: aaa new-model
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Alta
+  descripcion: AAA no configurado centralizadamente
+  enabled: true
+  id: SEC-006
+  impacto: Sin AAA centralizado no hay auditoria central de accesos ni control de
+    privilegios unificado.
+  motivo_validacion: ''
+  recomendacion: Implementar AAA con TACACS+ o RADIUS para autenticacion, autorizacion
+    y auditoria.
+  requiere_validacion_manual: true
+  subcategoria: Autenticacion
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: password 7\b
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Contrasenas tipo 7 (debilmente cifradas) detectadas
+  enabled: true
+  id: SEC-007
+  impacto: Las contrasenas tipo 7 se descifran trivialmente con herramientas publicas.
+    Aplica a passwords de usuario, enable, VTY, consola y claves de TACACS/RADIUS/VTP.
+  motivo_validacion: Verificar contexto. Las claves tipo 7 en tacacs-server, radius-server
+    y vtp password son comunes y se deben evaluar individualmente. Priorizar username
+    password 7 y enable password 7.
+  recomendacion: Migrar a secret type 5 (MD5) o type 8/9 (SHA-256/SHA-512). Usar
+    'service password-encryption' como minimo para cifrar passwords legacy.
+  requiere_validacion_manual: true
+  subcategoria: Contrasenas
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: enable secret
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Alta
+  descripcion: Enable secret no configurado
+  enabled: true
+  id: SEC-008
+  impacto: Sin enable secret, el acceso a modo privilegiado depende de enable password
+    (texto claro o type 7).
+  motivo_validacion: ''
+  recomendacion: Configurar enable secret con cifrado tipo 5, 8 o 9.
+  requiere_validacion_manual: true
+  subcategoria: Contrasenas
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: logging\s+(?:host\s+)?\d+\.\d+\.\d+\.\d+
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: Logging remoto (syslog) no configurado
+  enabled: true
+  id: SEC-009
+  impacto: Sin logging remoto, los eventos de seguridad se pierden si el equipo se
+    reinicia o se agota el buffer local. Dificulta correlacion de incidentes.
+  motivo_validacion: Verificar si existe 'logging X.X.X.X' o 'logging host X.X.X.X'
+    en la configuracion. Algunos entornos usan nombres de host en lugar de IP.
+  recomendacion: Configurar 'logging host <IP-syslog>' hacia servidor syslog centralizado.
+    Complementar con 'logging trap informational'.
+  requiere_validacion_manual: true
+  subcategoria: Monitoreo
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: ntp server
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: NTP no configurado
+  enabled: true
+  id: SEC-010
+  impacto: Sin NTP, los logs y eventos no tienen referencia temporal precisa, dificultando
+    correlacion de incidentes.
+  motivo_validacion: ''
+  recomendacion: Configurar NTP desde fuentes confiables. Idealmente con autenticacion
+    NTP.
+  requiere_validacion_manual: true
+  subcategoria: Sincronizacion temporal
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: service (?:tcp-small-servers|udp-small-servers|finger|pad)
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: Servicios inseguros habilitados
+  enabled: true
+  id: SEC-011
+  impacto: Servicios legacy innecesarios representan superficie de ataque adicional.
+  motivo_validacion: ''
+  recomendacion: Deshabilitar servicios innecesarios con 'no service ...'
+  requiere_validacion_manual: false
+  subcategoria: Servicios
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: snmp-server community\s+(?:public|private|cisco|router|switch|admin|default)\s
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Comunidad SNMP con nombre generico o inseguro
+  enabled: true
+  id: SEC-012
+  impacto: Comunidades SNMP genericas o predecibles facilitan acceso a informacion
+    de red.
+  motivo_validacion: ''
+  recomendacion: Usar comunidades SNMP robustas y dificiles de adivinar. Preferir
+    SNMPv3.
+  requiere_validacion_manual: false
+  subcategoria: SNMP
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: service password-encryption
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: service password-encryption no habilitado
+  enabled: true
+  id: SEC-013
+  impacto: Sin service password-encryption, las contrasenas tipo 0 (locales, VTY,
+    consola) quedan almacenadas en texto claro en la configuracion.
+  motivo_validacion: Si todos los passwords usan 'secret' (type 5/8/9), el riesgo
+    es menor. Verificar que no existan passwords tipo 0 expuestos.
+  recomendacion: Habilitar 'service password-encryption' como medida minima. Preferir
+    migrar todos los passwords a 'secret' type 8 o 9.
+  requiere_validacion_manual: true
+  subcategoria: Contrasenas
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: banner (?:login|motd)
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Alta
+  criticidad: Baja
+  descripcion: Banner de advertencia legal no configurado
+  enabled: true
+  id: SEC-014
+  impacto: Sin banner de advertencia, el equipo no cumple requisitos legales de notificacion
+    de acceso no autorizado. Puede complicar acciones legales ante intrusos.
+  motivo_validacion: ''
+  recomendacion: Configurar 'banner login' o 'banner motd' con texto de advertencia
+    legal aprobado por el area juridica de la organizacion.
+  requiere_validacion_manual: false
+  subcategoria: Acceso administrativo
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: no ip source-route
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: IP source routing no deshabilitado explicitamente
+  enabled: true
+  id: SEC-015
+  impacto: IP source routing esta habilitado por defecto. Permite a atacantes especificar
+    la ruta del paquete, facilitando spoofing y evasion de controles de red.
+  motivo_validacion: ''
+  recomendacion: Agregar 'no ip source-route' en la configuracion global de todos
+    los equipos Cisco.
+  requiere_validacion_manual: false
+  subcategoria: Servicios
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: exec-timeout 0 0
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: exec-timeout configurado como 0 0 (sesion administrativa infinita)
+  enabled: true
+  id: SEC-016
+  impacto: Una sesion administrativa sin timeout puede ser secuestrada si el administrador
+    abandona la terminal. Riesgo de acceso no autorizado a modo privilegiado.
+  motivo_validacion: ''
+  recomendacion: Configurar exec-timeout con valor apropiado en lineas VTY y consola
+    (ej. 'exec-timeout 10 0' para 10 minutos de inactividad).
+  requiere_validacion_manual: false
+  subcategoria: Acceso administrativo
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: no ip proxy-arp
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Baja
+  criticidad: Baja
+  descripcion: IP proxy-ARP habilitado por defecto en interfaces
+  enabled: true
+  id: SEC-017
+  impacto: Proxy ARP habilitado permite al router responder a solicitudes ARP fuera
+    de su subred directa. Puede facilitar ataques MITM y problemas de enrutamiento.
+  motivo_validacion: Proxy ARP puede ser necesario en disenos de red sin mascara de
+    subred en hosts (BOOTP/DHCP legacy). Evaluar por interfaz.
+  recomendacion: Deshabilitar proxy-ARP en interfaces donde no sea requerido con
+    'no ip proxy-arp' por interfaz o revisar su necesidad.
+  requiere_validacion_manual: true
+  subcategoria: Servicios
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: ip ssh authentication-retries
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: Limite de intentos de autenticacion SSH no configurado
+  enabled: true
+  id: SEC-018
+  impacto: Sin limite de reintentos SSH, el equipo es vulnerable a ataques de fuerza
+    bruta contra credenciales administrativas.
+  motivo_validacion: ''
+  recomendacion: Configurar 'ip ssh authentication-retries 3' para bloquear sesiones
+    SSH tras 3 intentos fallidos. Complementar con login delay y ACL en VTY.
+  requiere_validacion_manual: false
+  subcategoria: Acceso administrativo
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: '^\s*no login\s*$'
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Linea con autenticacion completamente deshabilitada (no login)
+  enabled: true
+  id: SEC-019
+  impacto: La directiva 'no login' en una linea VTY o consola permite acceso sin
+    ninguna autenticacion. Cualquier usuario puede conectarse sin credenciales.
+  motivo_validacion: ''
+  recomendacion: Reemplazar 'no login' por 'login local' o 'login authentication
+    <lista-AAA>' en todas las lineas VTY y consola.
+  requiere_validacion_manual: false
+  subcategoria: Acceso administrativo
+- categoria: Seguridad
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: no cdp run
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: CDP habilitado globalmente en el equipo
+  enabled: true
+  id: SEC-020
+  impacto: CDP (Cisco Discovery Protocol) anuncia informacion del dispositivo (modelo,
+    IOS, direcciones IP, capacidades) a todos los vecinos directamente conectados.
+    Un atacante con acceso al segmento puede obtener informacion critica para reconocimiento.
+  motivo_validacion: CDP puede ser necesario para descubrimiento de vecinos, telefonia
+    IP (LLDP-MED) o gestion de red. Verificar si hay dependencias operativas antes
+    de deshabilitarlo.
+  recomendacion: Deshabilitar CDP globalmente con 'no cdp run' y habilitarlo solo en
+    interfaces especificas donde sea necesario con 'cdp enable'.
+  requiere_validacion_manual: true
+  subcategoria: Servicios

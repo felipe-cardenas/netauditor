@@ -1,0 +1,70 @@
+- categoria: Monitoreo
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: logging buffered
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: Logging buffer no configurado o tamano insuficiente
+  enabled: true
+  id: LOG-001
+  impacto: Sin logging buffer, los mensajes de diagnostico pueden perderse ante eventos
+    simultaneos.
+  motivo_validacion: ''
+  recomendacion: 'Configurar logging buffered con tamano adecuado (ej: 16384 o superior).'
+  requiere_validacion_manual: true
+  subcategoria: Logging
+- categoria: Monitoreo
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: logging console|logging monitor
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Baja
+  criticidad: Media
+  descripcion: Logging de eventos de consola/configuracion no habilitado
+  enabled: true
+  id: LOG-002
+  impacto: Sin logging de consola ni monitor, eventos importantes pueden no ser visibles
+    en sesiones activas.
+  motivo_validacion: Depende de la politica operativa del cliente. Algunos entornos
+    deshabilitan logging console por prevencion.
+  recomendacion: Habilitar logging console y logging monitor segun necesidad operativa.
+  requiere_validacion_manual: true
+  subcategoria: Logging
+- categoria: Monitoreo
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: service timestamps log
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Alta
+  criticidad: Baja
+  descripcion: Timestamp de logging no configurado en los mensajes
+  enabled: true
+  id: LOG-003
+  impacto: Mensajes de log sin timestamp dificultan la correlacion temporal de eventos.
+  motivo_validacion: ''
+  recomendacion: Configurar 'service timestamps log datetime msec' para precision
+    en logs.
+  requiere_validacion_manual: false
+  subcategoria: Timestamp

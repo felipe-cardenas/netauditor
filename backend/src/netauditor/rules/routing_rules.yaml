@@ -1,0 +1,97 @@
+- categoria: Routing
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: ip route 0.0.0.0 0.0.0.0
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Alta
+  descripcion: Ruta por defecto ausente en equipo core/router
+  enabled: true
+  id: RTR-001
+  impacto: Sin ruta por defecto, el equipo no puede enviar trafico hacia destinos
+    fuera de sus redes conocidas.
+  motivo_validacion: ''
+  recomendacion: Configurar ruta por defecto hacia el gateway de salida o usar protocolo
+    de routing dinamico.
+  requiere_validacion_manual: true
+  subcategoria: Redundancia
+- categoria: Routing
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: standby |vrrp |glbp
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Baja
+  criticidad: Media
+  descripcion: HSRP/VRRP/GLBP no configurado en equipos con redundancia
+  enabled: true
+  id: RTR-002
+  impacto: Equipos con multiples uplinks sin FHRP no proveen gateway redundante para
+    hosts.
+  motivo_validacion: Requiere confirmacion de que el equipo debe tener redundancia
+    de gateway.
+  recomendacion: Implementar HSRP, VRRP o GLBP para redundancia de gateway por VLAN.
+  requiere_validacion_manual: true
+  subcategoria: Redundancia
+- categoria: Routing
+  condicion:
+    comando: show ip ospf neighbor
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: \b(?:DOWN|EXSTART|EXCHANGE|LOADING|ATTEMPT)\b
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Vecino OSPF en estado anormal (DOWN/EXSTART/EXCHANGE/LOADING)
+  enabled: true
+  id: RTR-003
+  impacto: Vecino OSPF en estado anormal indica fallo de adjacencia. Puede causar
+    rutas incorrectas o perdida de conectividad si no se recupera.
+  motivo_validacion: ''
+  recomendacion: Verificar MTU, timers, area y autenticacion OSPF entre los vecinos.
+    Revisar logs de syslog para eventos OSPFv2. Ejecutar 'debug ip ospf adj' si persiste.
+  requiere_validacion_manual: false
+  subcategoria: Vecinos
+- categoria: Routing
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: '^ip route\s+'
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Baja
+  criticidad: Baja
+  descripcion: Rutas estaticas configuradas (verificar si protocolo dinamico es suficiente)
+  enabled: true
+  id: RTR-004
+  impacto: Excesivas rutas estaticas aumentan la carga operativa de mantenimiento y
+    son propensas a errores humanos. Un protocolo de routing dinamico es preferible.
+  motivo_validacion: Las rutas estaticas son validas para redes pequenas o rutas flotantes.
+    Verificar si la cantidad de rutas justifica implementar OSPF/EIGRP/BGP.
+  recomendacion: Si hay mas de 10 rutas estaticas, evaluar implementar un protocolo
+    de routing dinamico como OSPF o EIGRP.
+  requiere_validacion_manual: true
+  subcategoria: Configuracion

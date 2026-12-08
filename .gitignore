@@ -1,0 +1,36 @@
+# Datos de usuario y artefactos
+data/
+build/
+dist/
+.superpowers/
+.claude/
+*.db
+*.log
+examples/demo-dataset/demo-dataset.zip
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Frontend / web
+node_modules/
+frontend/dist/
+backend/src/netauditor/static/
+test-results/
+playwright-report/
+
+# Sistema
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Planes/specs internos del flujo de trabajo
+docs/superpowers/
+
+# Pruebas e2e
+frontend/test-results/
+frontend/playwright-report/

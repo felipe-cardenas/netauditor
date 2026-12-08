@@ -1,0 +1,102 @@
+RTR-WAN01#show version
+Cisco IOS XE Software, Version 17.09.04a
+Cisco IOS Software [Cupertino], Catalyst L3 Switch Software, Version 17.9.4a, RELEASE SOFTWARE (fc3)
+ROM: IOS-XE ROMMON
+RTR-WAN01 uptime is 31 weeks, 2 days, 5 hours, 1 minute
+System image file is "flash:isr4300-universalk9.17.09.04a.SPA.bin"
+cisco ISR4331/K9 (X86) processor with 1331234K/6147K bytes of memory.
+Processor board ID DEMORT01
+System Serial Number          : DEMORT01
+Technology Package License Information:
+    Technology-package                                     Technology-package
+    Current                        Type                       Next reboot
+    network-advantage              Smart License              network-advantage
+
+RTR-WAN01#show running-config
+Building configuration...
+Current configuration : 2410 bytes
+!
+version 17.9
+hostname RTR-WAN01
+!
+interface Loopback0
+ ip address 10.0.99.3 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ description enlace proveedor wan
+ ip address 192.0.2.2 255.255.255.252
+ duplex auto
+!
+interface GigabitEthernet0/0/1
+ description FW-BORDE
+ ip address 10.0.254.1 255.255.255.252
+!
+router ospf 1
+ router-id 10.0.99.3
+ network 10.0.254.1 0.0.0.0 area 0
+ default-information originate
+!
+ip route 0.0.0.0 0.0.0.0 192.0.2.1
+ntp server 192.0.2.10
+logging host 10.0.99.50
+logging trap informational
+aaa new-model
+snmp-server group NETMON v3 priv
+snmp-server location Sala-Demo
+ip ssh version 2
+banner motd ^C Equipo de demostracion. Acceso autorizado. ^C
+line con 0
+ logging synchronous
+line vty 0 15
+ transport input ssh
+ login local
+end
+
+RTR-WAN01#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0/0       192.0.2.2       YES manual up                    up
+GigabitEthernet0/0/1       10.0.254.1      YES manual up                    up
+Loopback0                  10.0.99.3       YES manual up                    up
+
+RTR-WAN01#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform          Port ID
+FW-BORDE         Gig 0/0/1         160        R B         ASA5516              Gig 1/1
+
+RTR-WAN01#show inventory
+NAME: "Chassis", DESCR: "Cisco ISR4331 Chassis"
+PID: ISR4331/K9 , VID: V01 , SN: DEMORT01
+
+RTR-WAN01#show logging
+Syslog logging: enabled (0 messages dropped)
+    Console logging: level debugging
+    Buffer logging: level informational
+
+Log Buffer (65536 bytes):
+*Dec  5 08:00:01: %OSPF-5-ADJCHG: Process 1, Nbr 10.0.254.2 on GigabitEthernet0/0/1 from LOADING to FULL, Loading Done
+
+RTR-WAN01#show interfaces GigabitEthernet0/0/0
+GigabitEthernet0/0/0 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is 0000.5e00.5301
+  Description: enlace proveedor wan
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+  Full-duplex, link type is auto, media type is RJ45
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 2 packets/sec
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 output errors, 0 collisions, 0 interface resets
+
+RTR-WAN01#show interfaces GigabitEthernet0/0/1
+GigabitEthernet0/0/1 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is 0000.5e00.5301
+  Description: FW-BORDE
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+  Full-duplex, link type is auto, media type is RJ45
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 2 packets/sec
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 output errors, 0 collisions, 0 interface resets
+
+RTR-WAN01#

@@ -1,0 +1,127 @@
+ACC-SW02#show version
+Cisco IOS XE Software, Version 17.09.04a
+Cisco IOS Software [Cupertino], Catalyst L3 Switch Software, Version 17.9.4a, RELEASE SOFTWARE (fc3)
+ROM: IOS-XE ROMMON
+ACC-SW02 uptime is 22 weeks, 4 days, 1 hour, 30 minutes
+System image file is "flash:cat9k_lite_iosxe.17.09.04a.SPA.bin"
+cisco C9200L-48P-4G (X86) processor with 1331234K/6147K bytes of memory.
+Processor board ID DEMOAS02
+System Serial Number          : DEMOAS02
+Technology Package License Information:
+    Technology-package                                     Technology-package
+    Current                        Type                       Next reboot
+    network-advantage              Smart License              network-advantage
+
+ACC-SW02#show running-config
+Building configuration...
+Current configuration : 5210 bytes
+!
+version 17.9
+hostname ACC-SW02
+!
+vlan 10
+ name USUARIOS
+vlan 99
+ name GESTION
+!
+spanning-tree mode rapid-pvst
+!
+interface GigabitEthernet1/0/1
+ description PC-USUARIO
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ storm-control broadcast level 20
+!
+interface GigabitEthernet1/0/2
+ description PC-USUARIO
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ storm-control broadcast level 20
+!
+interface GigabitEthernet1/1/1
+ description CORE-SW01
+ switchport mode trunk
+!
+interface GigabitEthernet1/1/2
+ description CORE-SW02
+ switchport mode trunk
+!
+interface Vlan99
+ ip address 10.0.99.22 255.255.255.0
+!
+ip default-gateway 10.0.99.1
+ntp server 192.0.2.10
+logging host 10.0.99.50
+logging trap informational
+aaa new-model
+snmp-server group NETMON v3 priv
+snmp-server location Sala-Demo
+ip ssh version 2
+banner motd ^C Equipo de demostracion. Acceso autorizado. ^C
+line con 0
+ logging synchronous
+line vty 0 15
+ transport input ssh
+ login local
+end
+
+ACC-SW02#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Vlan99                     10.0.99.22      YES manual up                    up
+GigabitEthernet1/0/1       unassigned      YES manual up                    up
+GigabitEthernet1/0/2       unassigned      YES manual up                    up
+GigabitEthernet1/1/1       unassigned      YES manual up                    up
+GigabitEthernet1/1/2       unassigned      YES manual up                    up
+
+ACC-SW02#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/1   PC-USUARIO         connected    10         a-full  a-100 10/100/1000BaseTX
+Gi1/0/2   PC-USUARIO         connected    10         a-full  a-1000 10/100/1000BaseTX
+Gi1/1/1   CORE-SW01          connected    trunk      full    1G    SFP-1000BaseSX
+Gi1/1/2   CORE-SW02          connected    trunk      full    1G    SFP-1000BaseSX
+
+ACC-SW02#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform          Port ID
+CORE-SW01        Gig 1/1/1         144        R S I       C9500-24Y4C          Ten 1/0/4
+CORE-SW02        Gig 1/1/2         133        R S I       C9500-24Y4C          Ten 1/0/4
+
+ACC-SW02#show inventory
+NAME: "Chassis", DESCR: "Cisco Catalyst 9200L 48-port PoE switch"
+PID: C9200L-48P-4G , VID: V01 , SN: DEMOAS02
+
+ACC-SW02#show logging
+Syslog logging: enabled (0 messages dropped)
+    Console logging: level debugging
+    Buffer logging: level informational
+
+Log Buffer (65536 bytes):
+*Dec  5 07:00:05: %SYS-5-CONFIG_I: Configured from console by admin
+
+ACC-SW02#show interfaces GigabitEthernet1/1/1
+GigabitEthernet1/1/1 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is 0000.5e00.5301
+  Description: CORE-SW01
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+  Full-duplex, link type is auto, media type is SFP-1000BaseSX
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 2 packets/sec
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 output errors, 0 collisions, 0 interface resets
+
+ACC-SW02#show interfaces GigabitEthernet1/1/2
+GigabitEthernet1/1/2 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is 0000.5e00.5301
+  Description: CORE-SW02
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+  Full-duplex, link type is auto, media type is SFP-1000BaseSX
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 2 packets/sec
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 output errors, 0 collisions, 0 interface resets
+
+ACC-SW02#

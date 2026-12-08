@@ -1,0 +1,243 @@
+- categoria: Wireless
+  condicion:
+    comando: ''
+    field: seguridad
+    field_a: ''
+    field_b: ''
+    operator: contains
+    patron: ''
+    section: wlans
+    threshold: 0
+    tipo: parsed_field
+    value: Open
+  confianza: Alta
+  criticidad: Alta
+  descripcion: SSID sin cifrado (Open) detectado
+  enabled: true
+  id: WRL-001
+  impacto: Red abierta permite a cualquier persona conectarse sin autenticación. Riesgo
+    de acceso no autorizado, intercepción de tráfico y uso malicioso de la red.
+  motivo_validacion: ''
+  recomendacion: Configurar autenticación WPA2/WPA3-Enterprise (802.1X) o como mínimo
+    WPA2-PSK con AES.
+  requiere_validacion_manual: false
+  subcategoria: Seguridad inalámbrica
+- categoria: Wireless
+  condicion:
+    comando: ''
+    field: seguridad
+    field_a: ''
+    field_b: ''
+    operator: contains
+    patron: ''
+    section: wlans
+    threshold: 0
+    tipo: parsed_field
+    value: TKIP
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Cifrado WPA/TKIP en uso (no WPA2/WPA3 AES)
+  enabled: true
+  id: WRL-002
+  impacto: TKIP es un cifrado obsoleto con vulnerabilidades conocidas (ataque Michael,
+    Beck-Tews). No cumple estándares de seguridad modernos.
+  motivo_validacion: ''
+  recomendacion: Migrar a WPA2/WPA3 con cifrado AES (CCMP/GCMP). Deshabilitar TKIP.
+  requiere_validacion_manual: false
+  subcategoria: Seguridad inalámbrica
+- categoria: Wireless
+  condicion:
+    comando: ''
+    field: broadcast_ssid
+    field_a: ''
+    field_b: ''
+    operator: is_true
+    patron: ''
+    section: wlans
+    threshold: 0
+    tipo: parsed_field
+    value: 'True'
+  confianza: Media
+  criticidad: Media
+  descripcion: Broadcast SSID habilitado en WLAN
+  enabled: true
+  id: WRL-003
+  impacto: SSID visible en broadcasts facilita que atacantes identifiquen redes disponibles.
+    Aumenta superficie de ataque.
+  motivo_validacion: Algunas WLANs requieren broadcast para clientes guest o dispositivos
+    IoT.
+  recomendacion: Deshabilitar broadcast SSID para WLANs que no requieran descubrimiento
+    público.
+  requiere_validacion_manual: true
+  subcategoria: Configuración WLAN
+- categoria: Wireless
+  condicion:
+    comando: ''
+    field: estado
+    field_a: ''
+    field_b: ''
+    operator: contains
+    patron: ''
+    section: aps
+    threshold: 0
+    tipo: parsed_field
+    value: Disconnect
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Access Point desconectado o no registrado
+  enabled: true
+  id: WRL-004
+  impacto: AP desconectado genera cobertura insuficiente, afectando conectividad de
+    usuarios inalámbricos.
+  motivo_validacion: ''
+  recomendacion: Verificar conectividad de red, estado PoE y configuración del AP.
+    Revisar logs del WLC.
+  requiere_validacion_manual: false
+  subcategoria: Estado AP
+- categoria: Wireless
+  condicion:
+    comando: ''
+    field: clientes_conectados
+    field_a: ''
+    field_b: ''
+    operator: gte
+    patron: ''
+    section: aps
+    threshold: 30
+    tipo: threshold
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: AP con alta cantidad de clientes conectados
+  enabled: true
+  id: WRL-005
+  impacto: 'AP sobrecargado degrada experiencia de usuario: bajas velocidades, latencia
+    alta, reconexiones frecuentes.'
+  motivo_validacion: El umbral de 30 clientes puede variar según el modelo de AP y
+    tipo de tráfico.
+  recomendacion: Evaluar densidad de APs en el área. Ajustar umbrales de load balancing.
+    Agregar APs adicionales si es necesario.
+  requiere_validacion_manual: true
+  subcategoria: Capacidad
+- categoria: Wireless
+  condicion:
+    comando: ''
+    field: version_software
+    field_a: ''
+    field_b: ''
+    operator: regex
+    patron: ''
+    section: aps
+    threshold: 0
+    tipo: parsed_field
+    value: .+
+  confianza: Baja
+  criticidad: Media
+  descripcion: AP con firmware o software desactualizado respecto al WLC
+  enabled: true
+  id: WRL-006
+  impacto: Versiones de software inconsistentes pueden causar comportamientos impredecibles,
+    pérdida de funcionalidades o vulnerabilidades de seguridad.
+  motivo_validacion: Requiere comparar versión de cada AP contra la versión del WLC.
+  recomendacion: Mantener todos los APs con la misma versión de firmware recomendada
+    por el fabricante.
+  requiere_validacion_manual: true
+  subcategoria: Radiofrecuencia
+- categoria: Wireless
+  condicion:
+    comando: ''
+    field: seguridad
+    field_a: ''
+    field_b: ''
+    operator: eq
+    patron: ''
+    section: wlans
+    threshold: 0
+    tipo: parsed_field
+    value: ''
+  confianza: Baja
+  criticidad: Baja
+  descripcion: WLAN sin cifrado configurado (posible SSID guest o captive portal)
+  enabled: true
+  id: WRL-007
+  impacto: WLAN sin seguridad definida puede exponer la red interna si no está debidamente
+    segmentada.
+  motivo_validacion: Puede tratarse de una WLAN de invitados con captive portal, lo
+    cual es aceptable si está segmentada.
+  recomendacion: Verificar que WLANs abiertas estén aisladas en VLAN de invitados
+    con acceso solo a Internet.
+  requiere_validacion_manual: true
+  subcategoria: Radiofrecuencia
+- categoria: Wireless
+  condicion:
+    comando: show run-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: aaa authentication
+    section: ''
+    threshold: 0
+    tipo: absence
+    value: ''
+  confianza: Media
+  criticidad: Media
+  descripcion: WLC sin AAA configurado para autenticación de administradores
+  enabled: true
+  id: WRL-008
+  impacto: Administración del WLC sin autenticación centralizada débil. Sin auditoría
+    de accesos.
+  motivo_validacion: ''
+  recomendacion: Configurar AAA con RADIUS/TACACS+ para autenticación de administradores
+    del WLC.
+  requiere_validacion_manual: true
+  subcategoria: Configuración WLC
+- categoria: Wireless
+  condicion:
+    comando: show running-config
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: channel\s+\d+
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Media
+  criticidad: Alta
+  descripcion: APs con configuración de canal fijo (no automático)
+  enabled: true
+  id: WRL-009
+  impacto: Canales fijos pueden causar interferencia co-canal y degradación de rendimiento
+    cuando el entorno RF cambia.
+  motivo_validacion: Canales fijos pueden ser necesarios en entornos con interferencia
+    controlada o RF planificada.
+  recomendacion: Usar asignación automática de canales (RRM) en el WLC para optimización
+    dinámica.
+  requiere_validacion_manual: true
+  subcategoria: Redundancia
+- categoria: Wireless
+  condicion:
+    comando: ''
+    field: max_clientes
+    field_a: ''
+    field_b: ''
+    operator: eq
+    patron: ''
+    section: wlans
+    threshold: 0
+    tipo: parsed_field
+    value: '0'
+  confianza: Baja
+  criticidad: Baja
+  descripcion: WLAN sin límite de clientes configurado
+  enabled: true
+  id: WRL-010
+  impacto: Sin límite de clientes, un AP puede saturarse y afectar la experiencia
+    de todos los usuarios.
+  motivo_validacion: ''
+  recomendacion: Configurar un máximo de clientes por AP acorde a la capacidad del
+    hardware y el ancho de banda disponible.
+  requiere_validacion_manual: true
+  subcategoria: WLAN

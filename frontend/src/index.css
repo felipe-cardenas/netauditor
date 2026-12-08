@@ -1,0 +1,342 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0a0b0d;
+  --color-surface: #111214;
+  --color-surface-raised: #16181c;
+  --color-border: #ffffff10;
+  --color-border-strong: #ffffff1c;
+  --color-border-input: #66666f;
+  --color-text: #ededef;
+  --color-text-muted: #a1a1aa;
+  --color-text-faint: #8a8a93;
+  --color-accent: #22d3ee;
+  --color-crit-alta: #f87171;
+  --color-crit-media: #f59e0b;
+  --color-crit-baja: #60a5fa;
+  --color-crit-otra: #cbd5e1;
+  --color-ok: #34d399;
+  --color-btn-primary-text: #04141a;
+
+  --shadow-panel: 0 8px 24px rgb(0 0 0 / 0.45);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 250ms;
+
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color-scheme: dark;
+  /* Mapa de topología: valores oscuros; `.na-exporting` los redefine claros. */
+  --topo-edge: #cbd5e1;
+  --topo-edge-fiber: #fb923c;
+  --topo-edge-down: #f87171;
+  --topo-edge-issue: #fbbf24;
+  --topo-label: #e2e8f0;
+  --band-perimeter: #3a2622;
+  --band-wan: #262b35;
+  --band-core: #222f3f;
+  --band-distribution: #2d2840;
+  --band-access: #243326;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+#root {
+  position: relative;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility glass-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+}
+
+/* Fondo de fila de tabla al pasar el puntero; mismo valor que ROW_HOVER_BG de DataTable. */
+@utility row-hover {
+  &:hover {
+    background-color: rgb(255 255 255 / 0.04);
+  }
+}
+
+@utility glass-panel-interactive {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  transition: border-color var(--duration-base) var(--ease-out);
+  &:hover,
+  &:focus-within {
+    border-color: var(--color-accent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility glass-strong {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+}
+
+/* Firma NOC: único sitio con degradado, cuadrícula y halo (marcos de topología, hero, login). */
+@utility noc-frame {
+  background:
+    radial-gradient(circle at 0% 0%, #22d3ee1f, transparent 45%),
+    linear-gradient(#22d3ee0b 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, #22d3ee0b 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(135deg, #0e1a2c, #0a0f18);
+}
+
+/* El lienzo de React Flow es opaco por defecto (#141414): se deja transparente para que se vea el marco NOC. */
+.noc-frame .react-flow {
+  --xy-background-color: transparent;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-btn-primary-text);
+  background: var(--color-accent);
+  transition: filter var(--duration-base) var(--ease-out);
+  &:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  transition: border-color var(--duration-base) var(--ease-out);
+  &:hover:not(:disabled) {
+    border-color: var(--color-text-faint);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  transition: color var(--duration-base) var(--ease-out);
+  &:hover:not(:disabled) {
+    color: var(--color-text);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-crit-alta);
+  background: #f8717126;
+  border: 1px solid #f8717166;
+  transition: background var(--duration-base) var(--ease-out);
+  &:hover:not(:disabled) {
+    background: #f8717140;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility field {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-input);
+  &::placeholder {
+    color: var(--color-text-faint);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-color: var(--color-accent);
+  }
+}
+
+/* Sin @utility: queda fuera de @layer y gana al orden de emisión. Un btn-* combinado con glass-*
+   conserva su fondo, borde y radio; el glass solo aporta hover y foco. */
+.btn-primary:is(.glass-panel, .glass-panel-interactive) {
+  background: var(--color-accent);
+  border: 0;
+  border-radius: 0.5rem;
+}
+.btn-secondary:is(.glass-panel, .glass-panel-interactive) {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.5rem;
+}
+.btn-danger:is(.glass-panel, .glass-panel-interactive) {
+  background: #f8717126;
+  border: 1px solid #f8717166;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Durante la exportación se ocultan los controles del mapa, la barra y el panel. */
+.na-exporting .react-flow__minimap,
+.na-exporting .react-flow__controls,
+.na-exporting [data-export-hide] {
+  display: none !important;
+}
+
+/* Exportación: se redefinen las variables con los valores claros solo dentro del contenedor,
+   sin tocar <html>. html-to-image serializa los estilos calculados. */
+.na-exporting {
+  --color-bg: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-faint: #64748b;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --topo-edge: #1a1a1a;
+  --topo-edge-fiber: #e07b10;
+  --topo-edge-down: #d0312d;
+  --topo-edge-issue: #e0a100;
+  --topo-label: #0f172a;
+  --band-perimeter: #fdf1ee;
+  --band-wan: #f4f6fa;
+  --band-core: #eef4fb;
+  --band-distribution: #f3f0fb;
+  --band-access: #f2f8f1;
+}
+.na-exporting .react-flow,
+.na-exporting .noc-frame {
+  background: #ffffff !important;
+}
+.na-exporting .glass-panel,
+.na-exporting .glass-strong {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Mapa de topología oscuro: controles y minimapa con tokens. */
+.react-flow__controls-button {
+  background: var(--color-surface-raised);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  fill: var(--color-text);
+}
+.react-flow__controls-button:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.react-flow__controls-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+.react-flow__minimap {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+.react-flow__minimap-mask {
+  fill: rgb(10 11 13 / 0.6);
+}
+
+@keyframes na-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes na-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.na-page-in {
+  animation: na-page-in var(--duration-base) var(--ease-out) backwards;
+}
+.na-dialog-in {
+  animation: na-dialog-in var(--duration-base) var(--ease-out) backwards;
+}

@@ -1,0 +1,150 @@
+- categoria: Hardware
+  condicion:
+    comando: show process cpu
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: 'CPU utilization for five seconds:\s+(?:8[1-9]|9\d|100)%'
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Media
+  criticidad: Alta
+  descripcion: CPU alta detectada (>80% en los ultimos 5 segundos)
+  enabled: true
+  id: HWR-001
+  impacto: CPU alta persistente puede causar lentitud en procesamiento de paquetes,
+    perdida de adjacencias OSPF/BGP y timeouts de protocolos.
+  motivo_validacion: Verificar si el pico es temporal (convergencia de routing, respaldo).
+    Un 80-90% sostenido por mas de 5 minutos es critico.
+  recomendacion: Ejecutar 'show process cpu sorted' para identificar el proceso consumidor.
+    Evaluar upgrade de hardware o redistribucion de carga.
+  requiere_validacion_manual: true
+  subcategoria: CPU
+- categoria: Hardware
+  condicion:
+    comando: show memory
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: Low on memory|Memory utilization.*(?:9\d|100)%
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Memoria baja detectada (<20% disponible)
+  enabled: true
+  id: HWR-002
+  impacto: Memoria baja puede causar fallos en procesos, perdida de adjacencias OSPF/BGP
+    y crasheos.
+  motivo_validacion: ''
+  recomendacion: Investigar procesos con fuga de memoria. Evaluar upgrade de memoria
+    o reemplazo de equipo.
+  requiere_validacion_manual: false
+  subcategoria: Memoria
+- categoria: Hardware
+  condicion:
+    comando: show environment
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: Power Supply.*(?:FAIL|Not Present|Missing|Critical)
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Fuente de poder fallida o ausente
+  enabled: true
+  id: HWR-003
+  impacto: Fuente de poder fallida elimina redundancia electrica. Riesgo de caida
+    del equipo si falla la otra fuente.
+  motivo_validacion: ''
+  recomendacion: Reemplazar fuente de poder fallida urgentemente. Verificar estado
+    de las fuentes restantes.
+  requiere_validacion_manual: false
+  subcategoria: Fuente de poder
+- categoria: Hardware
+  condicion:
+    comando: show environment
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: Temperature.*(?:Critical|Warning|High|Over)
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Temperatura alta detectada
+  enabled: true
+  id: HWR-004
+  impacto: Temperatura alta puede causar apagado termico, dano permanente a componentes
+    y reduccion de vida util.
+  motivo_validacion: ''
+  recomendacion: Verificar sistema de ventilacion, filtros de aire y temperatura del
+    cuarto de servidores.
+  requiere_validacion_manual: false
+  subcategoria: Temperatura
+- categoria: Hardware
+  condicion:
+    comando: show version
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: 'uptime is (?:[0-6] days?,\s*)?\d+\s+(?:hour|minute|second)'
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Media
+  descripcion: Reload reciente detectado (uptime menor a 7 dias)
+  enabled: true
+  id: HWR-005
+  impacto: Uptime menor a 7 dias indica un reinicio reciente que puede deberse a fallo
+    de hardware, bug de software o corte de energia no planificado.
+  motivo_validacion: Verificar si el reinicio fue planificado (mantenimiento programado,
+    actualizacion de IOS). Si no fue planificado, revisar crashinfo con 'show version'
+    y 'show logging' para determinar la causa.
+  recomendacion: Si el reinicio no fue planificado, revisar 'show logging' y 'show
+    crashinfo' para identificar la causa. Verificar si existe version de IOS recomendada
+    por Cisco TAC.
+  requiere_validacion_manual: true
+  subcategoria: Salud general
+- categoria: Hardware
+  condicion:
+    comando: show environment
+    field: ''
+    field_a: ''
+    field_b: ''
+    operator: ''
+    patron: Fan.*(?:FAIL|Failed|Not Present|Critical|Bad)|FAN.*(?:FAIL|Failed|Not Present)
+    section: ''
+    threshold: 0
+    tipo: regex
+    value: ''
+  confianza: Alta
+  criticidad: Alta
+  descripcion: Falla de ventilador detectada en el equipo
+  enabled: true
+  id: HWR-006
+  impacto: Un ventilador fallido elimina la refrigeracion activa del equipo. Sin ventilacion,
+    la temperatura aumenta rapidamente causando apagados termicos y dano permanente
+    a componentes electronicos.
+  motivo_validacion: ''
+  recomendacion: Reemplazar el ventilador fallido con urgencia. Verificar temperatura
+    del equipo inmediatamente con 'show environment temperature'. Revisar flujo de
+    aire en el rack.
+  requiere_validacion_manual: false
+  subcategoria: Ventilacion

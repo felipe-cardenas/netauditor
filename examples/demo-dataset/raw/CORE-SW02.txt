@@ -1,0 +1,157 @@
+CORE-SW02#show version
+Cisco IOS XE Software, Version 17.09.04a
+Cisco IOS Software [Cupertino], Catalyst L3 Switch Software, Version 17.9.4a, RELEASE SOFTWARE (fc3)
+ROM: IOS-XE ROMMON
+CORE-SW02 uptime is 41 weeks, 2 days, 3 hours, 9 minutes
+System image file is "flash:cat9k_iosxe.17.09.04a.SPA.bin"
+cisco C9500-24Y4C (X86) processor with 1331234K/6147K bytes of memory.
+Processor board ID DEMOCS02
+System Serial Number          : DEMOCS02
+Technology Package License Information:
+    Technology-package                                     Technology-package
+    Current                        Type                       Next reboot
+    network-advantage              Smart License              network-advantage
+
+CORE-SW02#show running-config
+Building configuration...
+Current configuration : 6120 bytes
+!
+version 17.9
+hostname CORE-SW02
+!
+ip routing
+!
+vlan 10
+ name USUARIOS
+vlan 20
+ name SERVIDORES
+vlan 99
+ name GESTION
+!
+spanning-tree mode rapid-pvst
+!
+interface Port-channel1
+ description CORE-SW01
+ switchport mode trunk
+!
+interface TenGigabitEthernet1/0/23
+ description CORE-SW01
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface TenGigabitEthernet1/0/24
+ description CORE-SW01
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface TenGigabitEthernet1/0/1
+ description FW-BORDE
+ no switchport
+ ip address 10.0.252.2 255.255.255.252
+!
+interface TenGigabitEthernet1/0/3
+ description ACC-SW01
+ switchport mode trunk
+!
+interface TenGigabitEthernet1/0/4
+ description ACC-SW02
+ switchport mode trunk
+!
+interface TenGigabitEthernet1/0/12
+ description ACC-SW03
+ switchport mode trunk
+!
+interface Vlan10
+ ip address 10.10.10.3 255.255.255.0
+!
+interface Vlan20
+ ip address 10.10.20.3 255.255.255.0
+!
+interface Vlan99
+ ip address 10.0.99.12 255.255.255.0
+!
+ip route 0.0.0.0 0.0.0.0 10.0.252.1
+ntp server 192.0.2.10
+logging host 10.0.99.50
+logging trap informational
+aaa new-model
+snmp-server group NETMON v3 priv
+snmp-server location Sala-Demo
+ip ssh version 2
+banner motd ^C Equipo de demostracion. Acceso autorizado. ^C
+line con 0
+ logging synchronous
+line vty 0 15
+ transport input ssh
+ login local
+end
+
+CORE-SW02#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Vlan10                     10.10.10.3      YES manual up                    up
+Vlan20                     10.10.20.3      YES manual up                    up
+Vlan99                     10.0.99.12      YES manual up                    up
+Port-channel1              unassigned      YES manual up                    up
+TenGigabitEthernet1/0/23   unassigned      YES manual up                    up
+TenGigabitEthernet1/0/24   unassigned      YES manual up                    up
+TenGigabitEthernet1/0/1    10.0.252.2      YES manual up                    up
+TenGigabitEthernet1/0/3    unassigned      YES manual up                    up
+TenGigabitEthernet1/0/4    unassigned      YES manual up                    up
+TenGigabitEthernet1/0/12   unassigned      YES manual up                    up
+
+CORE-SW02#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Te1/0/1   FW-BORDE           connected    routed     full    10G   SFP-10GBase-SR
+Te1/0/3   ACC-SW01           connected    trunk      full    1G    SFP-1000BaseSX
+Te1/0/4   ACC-SW02           connected    trunk      full    1G    SFP-1000BaseSX
+Te1/0/12  ACC-SW03           connected    trunk      full    1G    SFP-1000BaseSX
+Te1/0/23  CORE-SW01          connected    trunk      full    10G   SFP-10GBase-SR
+Te1/0/24  CORE-SW01          connected    trunk      full    10G   SFP-10GBase-SR
+Po1       CORE-SW01          connected    trunk      full    20G   
+
+CORE-SW02#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform          Port ID
+FW-BORDE         Ten 1/0/1         149        R S I       ASA5516              Gig 1/3
+CORE-SW01        Po 1              149        R S I       C9500-24Y4C          Po 1
+ACC-SW01         Ten 1/0/3         138        S I         C9200L-48P           Gig 1/1/2
+ACC-SW02         Ten 1/0/4         142        S I         C9200L-48P           Gig 1/1/2
+ACC-SW03         Ten 1/0/12        131        S I         WS-C2960X-48         Gig 1/0/49
+
+CORE-SW02#show inventory
+NAME: "Chassis", DESCR: "Cisco Catalyst 9500 24-port switch"
+PID: C9500-24Y4C , VID: V01 , SN: DEMOCS02
+
+CORE-SW02#show logging
+Syslog logging: enabled (0 messages dropped)
+    Console logging: level debugging
+    Buffer logging: level informational
+
+Log Buffer (65536 bytes):
+*Dec  5 08:30:15: %LINK-3-UPDOWN: Interface TenGigabitEthernet1/0/12, changed state to up
+
+CORE-SW02#show interfaces TenGigabitEthernet1/0/12
+TenGigabitEthernet1/0/12 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is 0000.5e00.5301
+  Description: ACC-SW03
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+  Full-duplex, link type is auto, media type is SFP-1000BaseSX
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 2 packets/sec
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 output errors, 0 collisions, 0 interface resets
+
+CORE-SW02#show interfaces Port-channel1
+Port-channel1 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is 0000.5e00.5301
+  Description: CORE-SW01
+  MTU 1500 bytes, BW 20000000 Kbit/sec, DLY 10 usec,
+  Full-duplex, link type is auto, media type is N/A
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 2 packets/sec
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 output errors, 0 collisions, 0 interface resets
+
+CORE-SW02#
