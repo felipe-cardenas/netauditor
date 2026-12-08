@@ -27,9 +27,7 @@ netauditor = "netauditor.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/netauditor"]
-
-[tool.hatch.build.targets.wheel.force-include]
-"src/netauditor/rules" = "netauditor/rules"
+# rules/ ya viaja dentro del paquete; un force-include la duplicaba en el wheel.
 
 [tool.ruff]
 line-length = 110
@@ -39,3 +37,5 @@ select = ["E4", "E7", "E9", "F"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Permite `from tests.x import ...` también al invocar `pytest` (no solo `python -m pytest`).
+pythonpath = ["."]
